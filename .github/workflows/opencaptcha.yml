@@ -2,7 +2,10 @@ name: Build and deploy .NET application to container app opencaptcha
 on:
   push:
     branches:
-    - main
+    - feat/cicd
+permissions:
+  id-token: write
+  contents: read
 env:
   CONTAINER_APP_CONTAINER_NAME: captchawebapi
   CONTAINER_APP_NAME: opencaptcha
@@ -12,6 +15,7 @@ env:
   PROJECT_NAME_FOR_DOCKER: captchawebapi
 jobs:
   build:
+    environment: opencaptcha_Env
     runs-on: ubuntu-latest
     steps:
     - name: Checkout to the branch
@@ -22,8 +26,8 @@ jobs:
       uses: docker/login-action@v3
       with:
         registry: ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }}
-        username: ${{ secrets.containerplace_USERNAME_2569 }}
-        password: ${{ secrets.containerplace_PASSWORD_2569 }}
+        username: ${{ secrets.containerplace_USERNAME_0D64 }}
+        password: ${{ secrets.containerplace_PASSWORD_0D64 }}
     - name: Build and push container image to registry
       uses: docker/build-push-action@v6
       with:
@@ -31,20 +35,23 @@ jobs:
         tags: ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }}/${{ env.PROJECT_NAME_FOR_DOCKER }}:${{ github.sha }}
         file: ${{ env.DOCKER_FILE_PATH }}
   deploy:
+    environment: opencaptcha_Env
     runs-on: ubuntu-latest
     needs: build
     steps:
     - name: Azure Login
       uses: azure/login@v2
       with:
-        creds: ${{ secrets.opencaptcha_SPN }}
+        client-id: ${{ vars.opencaptcha_CLIENT_ID_0D64 }}
+        tenant-id: ${{ vars.opencaptcha_TENANT_ID_0D64 }}
+        subscription-id: ${{ vars.opencaptcha_SUBSCRIPTION_ID_0D64 }}
     - name: Deploy to containerapp
       uses: azure/CLI@v2
       with:
         inlineScript: >
           az config set extension.use_dynamic_install=yes_without_prompt
 
-          az containerapp registry set --name ${{ env.CONTAINER_APP_NAME }} --resource-group ${{ env.CONTAINER_APP_RESOURCE_GROUP_NAME }} --server ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }} --username ${{ secrets.containerplace_USERNAME_2569 }} --password ${{ secrets.containerplace_PASSWORD_2569 }}
+          az containerapp registry set --name ${{ env.CONTAINER_APP_NAME }} --resource-group ${{ env.CONTAINER_APP_RESOURCE_GROUP_NAME }} --server ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }} --username ${{ secrets.containerplace_USERNAME_0D64 }} --password ${{ secrets.containerplace_PASSWORD_0D64 }}
 
           az containerapp update --name ${{ env.CONTAINER_APP_NAME }} --container-name ${{ env.CONTAINER_APP_CONTAINER_NAME }} --resource-group ${{ env.CONTAINER_APP_RESOURCE_GROUP_NAME }} --image ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }}/${{ env.PROJECT_NAME_FOR_DOCKER }}:${{ github.sha }}
     - name: logout
