@@ -24,7 +24,6 @@ public class CaptchaImageService : ICaptchaImageService
     {
         using var paint = new SKPaint
         {
-            IsAntialias = true,
             Style = SKPaintStyle.Fill,
             Color = config.PrimaryColor
         };
