@@ -2,7 +2,7 @@ name: Build and deploy .NET application to container app opencaptcha
 on:
   push:
     branches:
-    - feat/cicd
+    - main
 permissions:
   id-token: write
   contents: read
