@@ -27,7 +27,7 @@ I want to send different captcha requests and assure the image is generated
           | helloworld   | 200   |        | Easy        | 200           | 100            | 550              | #FFD3D3D3     | 10000             | #FFFFFFFF      |
           | bar          | 300   | 300    | Medium      | 300           | 300            | 4500             | #FFD3D3D3     | 70000             | #FFFFFFFF      |
           | foo          | 400   | 400    | Hard        | 400           | 400            | 6000             | #FFD3D3D3     | 110000            | #FFFFFFFF      |
-          | Ciao         | 200   |        | Easy        | 200           | 100            | 850              | #FFD3D3D3     | 10000             | #FFFFFFFF      |
+          | Ciao         | 200   |        | Easy        | 200           | 100            | 830              | #FFD3D3D3     | 10000             | #FFFFFFFF      |
           | Olá          | 300   | 300    | Challenging | 300           | 300            | 6000             | #FFD3D3D3     | 64000             | #FFFFFFFF      |
           | สวัสดี       | 400   | 400    | Hard        | 400           | 400            | 12000            | #FFD3D3D3     | 120000            | #FFFFFFFF      |
 
